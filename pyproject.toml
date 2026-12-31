@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flaky-ci-retry-budget-governor"
+version = "0.1.0"
+description = "Tracks test-case pass/fail streaks across agent self-healing iterations, enforcing retry budgets and halting infinite fix-compile loops on oscillating failures"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+flaky-ci-retry-budget-governor = "flaky_ci_retry_budget_governor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flaky_ci_retry_budget_governor*"]
